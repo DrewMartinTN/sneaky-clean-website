@@ -9,6 +9,7 @@ const bookingNotice = '<p class="booking-legal">Booking requests are subject to 
 for (const route of new Set([...routes, '/estimate/', '/pop-up/'])) {
   const file = path.join(root, route, 'index.html');
   let html = await fs.readFile(file, 'utf8');
+  if (html.includes('class="legal" role="navigation" aria-label="Legal"') && html.includes('href="/privacy/"') && html.includes('href="/terms/"')) continue;
   html = html.replace(/<nav aria-label="Legal">[\s\S]*?<\/nav>/g, '');
   if (!html.includes('</footer>')) throw new Error(`Missing footer: ${route}`);
   html = html.includes('site-footer__inner')
