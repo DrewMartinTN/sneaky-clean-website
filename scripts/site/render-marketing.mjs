@@ -1,5 +1,6 @@
 // Use the homepage for the shared shell and keep per-route canonical, social and search metadata.
 import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import './detail-catalog.mjs';
 const read=file=>readFileSync(file,'utf8');
 const main=read('index.html');
@@ -16,6 +17,22 @@ function render(file,body,extra){
   if(!head.includes("gtag('config', 'AW-17685937498');")){
     head=head.replace("gtag('config', 'G-8ZBE3LNX5E');","$&\n    gtag('config', 'AW-17685937498');");
   }
+  // Keep the existing inline analytics bootstrap, without allowing arbitrary
+  // inline scripts on pages that can open a Square card form.
+  const hashes=Array.from(head.matchAll(/<script>([\s\S]*?)<\/script>/g),
+    m=>"'sha256-"+createHash('sha256').update(m[1]).digest('base64')+"'").join(' ');
+  const csp=[
+    "default-src 'self'",
+    "script-src 'self' "+hashes+" https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://web.squarecdn.com https://sandbox.web.squarecdn.com",
+    "connect-src 'self' https://sneaky-clean-field-sync.sneaky-clean-tn.workers.dev https://sneaky-clean-booking.drew-martin331.workers.dev https://formsubmit.co https://web.squarecdn.com https://sandbox.web.squarecdn.com https://pci-connect.squareup.com https://pci-connect.squareupsandbox.com https://o160250.ingest.sentry.io https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://www.googleadservices.com https://ad.doubleclick.net",
+    "frame-src 'self' https://web.squarecdn.com https://sandbox.web.squarecdn.com https://www.googletagmanager.com",
+    "style-src 'self' 'unsafe-inline' https://web.squarecdn.com https://sandbox.web.squarecdn.com",
+    "font-src 'self' https://cash-f.squarecdn.com https://square-fonts-production-f.squarecdn.com https://d1g145x70srn7h.cloudfront.net",
+    "img-src 'self' data: https://web.squarecdn.com https://sandbox.web.squarecdn.com https://www.sneakycleantn.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com",
+    "base-uri 'none'","object-src 'none'","form-action 'self' https://formsubmit.co"
+  ].join('; ');
+  head=head.replace(/\s*<meta http-equiv="Content-Security-Policy"[^>]*>/g,'')
+    .replace('<meta charset="utf-8">','<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="'+csp+'">');
   const faq=Array.from(body.matchAll(/<details[^>]*><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g),
     m=>({'@type':'Question',name:plain(m[1]),acceptedAnswer:{'@type':'Answer',text:plain(m[2])}}));
   head=head.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(script,source)=>{
@@ -31,10 +48,10 @@ function render(file,body,extra){
   head=head.trimEnd()+'\n'+[
     '<link rel="preload" href="/assets/detail/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>',
     '<link rel="preload" href="/assets/detail/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>',
-    '<link rel="stylesheet" href="/assets/detail/design.css?v=20261216">',
+    '<link rel="stylesheet" href="/assets/detail/design.css?v=20261229">',
     '<script src="/assets/js/main.js?v=20261216" defer></script>',
-    '<script src="/assets/detail/prices.js?v=20261216" defer></script>',
-    '<script src="/assets/detail/site.js?v=20261216" defer></script>',
+    '<script src="/assets/detail/prices.js?v=20261229" defer></script>',
+    '<script src="/assets/detail/site.js?v=20261229" defer></script>',
     ...(extra?['<script src="/assets/js/'+extra+'.js?v=20261216" defer></script>']:[])
   ].map(tag=>'  '+tag).join('\n');
   writeFileSync(file,head+'\n</head>\n'+body.trim()+'\n');

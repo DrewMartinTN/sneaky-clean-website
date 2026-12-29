@@ -36,7 +36,7 @@ const catalog = {
       {
         "id": "GF7DA4MDHU4QX52PHBP3ZR7K",
         "price": 309,
-        "minutes": 150
+        "minutes": 210
       }
     ]
   },
@@ -94,17 +94,17 @@ const catalog = {
     "name": "Initial deep clean",
     "tiers": [
       {
-        "id": "UVSZ5U4CQKYCL2WYTLGCTGKD",
+        "id": "TGTDQMOONC4JU3UE2HG6GDMJ",
         "price": 199,
         "minutes": 240
       },
       {
-        "id": "XSPL7TKRP5CC5PZZLMSRQIW2",
+        "id": "VTCB4DTIWVGUK62XNCROPTIU",
         "price": 199,
         "minutes": 270
       },
       {
-        "id": "TR6BYOB22SHHEKREBEVIW5RM",
+        "id": "O5OZQUF4RHN6XRLVEH4VZP7O",
         "price": 199,
         "minutes": 300
       }

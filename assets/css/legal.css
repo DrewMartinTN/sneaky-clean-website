@@ -21,3 +21,8 @@
   .legal-page .site-header .nav a[href="/#packages"]:not(.nav__cta):not(.nav__shop):not(.nav__fleet) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .legal-page { scroll-behavior: auto; } }
+.legal-page .condition-fees { width: 100%; margin: 1rem 0 1.5rem; border-collapse: collapse; line-height: 1.45; }
+.legal-page .condition-fees th, .legal-page .condition-fees td { padding: .75rem clamp(.45rem, 2vw, 1rem); border-bottom: 1px solid var(--line); text-align: left; }
+.legal-page .condition-fees thead { background: var(--black-2); color: var(--teal); }
+.legal-page .condition-fees tbody th { font-weight: 400; }
+.legal-page .condition-fees tr > :last-child { width: 35%; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; text-wrap: balance; }

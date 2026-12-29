@@ -12,7 +12,7 @@ const SERVICES = {
     tiers: [
       { id: "BYS5Z5ZZU3IQ3SPMKWPSWOF4", label: "Coupe/Sedan - $249 (2h)" },
       { id: "2M4CO7VFX5KWGGJNWLTFN23O", label: "Small SUV / Small Truck - $279 (2h)" },
-      { id: "GF7DA4MDHU4QX52PHBP3ZR7K", label: "Large SUV / 3-Row / Full-Size Truck - $309 (2.5h)" },
+      { id: "GF7DA4MDHU4QX52PHBP3ZR7K", label: "Large SUV / 3-Row / Full-Size Truck - $309 (3.5h)" },
     ],
   },
   reset: {
@@ -334,8 +334,8 @@ function updateMembershipFields() {
   fields.hidden = !isMembership;
   const bookingNote = modalPanel.querySelector(".booking-modal__note");
   if (bookingNote) bookingNote.textContent = isMembership
-    ? "No payment today. We confirm your initial clean by text. Monthly billing is set up separately in Square after the initial clean."
-    : "No payment today. We confirm by text, usually within the hour.";
+    ? "Your initial clean requires a 50% deposit before tax. Monthly payments are separate. No additional deposit applies to included maintenance visits."
+    : "Quotes are free. New paid bookings require a 50% deposit before tax. The remaining balance and tax are due after service.";
   if (!isMembership) return;
   const { plan, count, price } = membershipSelection();
   el("membership-plan").value = plan.key;

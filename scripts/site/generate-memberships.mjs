@@ -44,7 +44,7 @@ const section = `    <section class="membership" id="membership" aria-labelledby
         <div class="membership-tiers" aria-label="Monthly membership pricing">
 ${cards}
         </div>
-        <p class="membership__footer">Choose a plan to book your initial clean. No payment is taken with the appointment request; monthly billing is set up separately in Square after the initial clean.</p>
+        <p class="membership__footer">A 50% deposit before tax reserves each initial clean. Monthly billing is separate. Included maintenance visits need no additional deposit. <a href="/terms/#memberships">Monthly cancellation and rescheduling terms</a></p>
       </div>
     </section>`;
 const homePath = path.join(root, 'index.html');

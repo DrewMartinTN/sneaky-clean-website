@@ -473,6 +473,9 @@ async function handleBook(req, env, origin) {
     return badInput("Missing serviceVariationId", origin);
   if (!startAt || !ISO_RE.test(startAt))
     return badInput("Missing or invalid startAt", origin);
+  // Only the two complimentary consultations use the card-free endpoint.
+  if (env.REQUIRE_WEBSITE_DEPOSIT === "true" && !["OQGOMIQAC6HVDZHPAXUE2JBL", "3O2UULVW527PIY5VBRHMHIAK"].includes(serviceVariationId))
+    return json({ error: "This service requires a 50% deposit before tax. Refresh the website to review the terms and reserve your appointment." }, 402, origin);
   if (new Date(startAt) < new Date())
     return badInput("startAt must be in the future", origin);
   if (!advanceBookableDay(startAt))

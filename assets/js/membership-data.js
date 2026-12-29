@@ -101,10 +101,10 @@ window.SneakyCleanMemberships = {
       }
     },
     "initialClean": {
-      "itemId": "SI7EB6YKBQIXWTQCCQKINRPS",
+      "itemId": "3T6AWSYYAK6TIO4YHRTIIPC7",
       "variations": [
         {
-          "id": "UVSZ5U4CQKYCL2WYTLGCTGKD",
+          "id": "TGTDQMOONC4JU3UE2HG6GDMJ",
           "name": "Coupe/Sedan",
           "priceCents": 19900,
           "durationMinutes": 240,
@@ -114,7 +114,7 @@ window.SneakyCleanMemberships = {
           ]
         },
         {
-          "id": "XSPL7TKRP5CC5PZZLMSRQIW2",
+          "id": "VTCB4DTIWVGUK62XNCROPTIU",
           "name": "Small SUV / Small Truck",
           "priceCents": 19900,
           "durationMinutes": 270,
@@ -124,7 +124,7 @@ window.SneakyCleanMemberships = {
           ]
         },
         {
-          "id": "TR6BYOB22SHHEKREBEVIW5RM",
+          "id": "O5OZQUF4RHN6XRLVEH4VZP7O",
           "name": "Large SUV / 3-Row / Full-Size Truck",
           "priceCents": 19900,
           "durationMinutes": 300,

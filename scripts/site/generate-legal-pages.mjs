@@ -2,21 +2,54 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { business, businessSchema, profileLinks } from './business-schema.mjs';
 
-// Update the date only when the published policy text changes.
-const effectiveDate = 'October 29, 2026';
+const conditionFees = [
+  ['Light Pet Hair Removal', '$50'],
+  ['Moderate Pet Hair Removal', '$75'],
+  ['Excessive or Embedded Pet Hair Removal', '$100+'],
+  ['Excessive Trash Removal', '$25–$75'],
+  ['Excessive Mud, Dirt, or Sand Removal', '$25–$75'],
+  ['Excessive Stain Treatment', '$25–$75'],
+  ['Carpet or Upholstery Extraction', '$50–$150'],
+  ['Smoke or Odor Treatment', '$75–$150'],
+  ['Adhesive, Gum, or Sticky Residue Removal', '$25–$50'],
+  ['Excessive Personal Belongings Removal', '$25–$50'],
+  ['Additional Cleaning Labor', '$35 per additional 30 minutes'],
+];
+const feeTable = `<table class="condition-fees"><thead><tr><th scope="col">Additional service</th><th scope="col">Fee</th></tr></thead>
+        <tbody>${conditionFees.map(([name, fee]) => `<tr><th scope="row">${name}</th><td>${fee}</td></tr>`).join('\n          ')}</tbody></table>`;
 const contact = `<p>Sneaky Clean LLC · Murfreesboro, Tennessee<br>Email: <a href="mailto:sneakycleantn@gmail.com">sneakycleantn@gmail.com</a><br>Call or text: <a href="tel:${business.telephone}">${business.phoneDisplay}</a></p>`;
 const pages = [
   {
-    slug: 'terms', title: 'Terms of Service',
-    description: 'Sneaky Clean service, booking, payment, cancellation, membership and text messaging terms.',
+    slug: 'terms', effectiveDate: 'December 29, 2026', title: 'Terms of Service',
+    description: 'Review Sneaky Clean’s deposit and cancellation policy, monthly membership terms, vehicle condition fees, and text messaging terms.',
     intro: 'These terms explain how Sneaky Clean LLC handles website use, detailing requests, appointments, payments and customer messages.',
     sections: [
       ['using-our-services', 'Using our services', `<p>These terms apply to the Sneaky Clean website and services you request from Sneaky Clean LLC. Please review them before submitting a request or authorizing service. A separate written agreement or the specific terms presented and accepted with your quote, checkout or membership govern that transaction if they differ from these general terms.</p><p>You must be at least 18 and authorized to arrange work on the vehicle and permit access to the service location. Provide accurate contact, vehicle and location information. Do not use our forms to submit unlawful content, impersonate someone, or interfere with the website.</p>`],
       ['appointments', 'Quotes and appointments', `<p>Submitting a quote request does not obligate you to buy a service. A booking request is subject to availability and our confirmation; check the confirmation for your appointment status. Appointment times and service durations are estimates. Vehicle condition, weather, access and the work selected can affect timing.</p><p>Starting prices are not a guaranteed total for every vehicle. Your agreed price depends on vehicle size, condition and the services selected. We identify applicable taxes and any proposed additional work before you approve it. Any change to the agreed service or price requires your approval before that work is performed.</p>`],
-      ['vehicle-and-location', 'Your vehicle and service location', `<p>Please provide a safe, lawful place to work and obtain any necessary property permission. Tell us about fragile finishes, loose components, aftermarket equipment, previous repairs, leaks, electrical concerns, hazardous materials and other conditions that could affect the work. Remove valuables and personal items before service.</p><p>We may document vehicle condition and completed work with photos and service notes. Detailing results depend on material condition and prior damage; some stains, odors, scratches and wear may remain. We will discuss work that falls outside the agreed scope. Contact us promptly about a concern so we can review the vehicle, service record and appropriate next steps.</p>`],
-      ['payments', 'Payments and checkout', `<p>Requesting a quote is free. The standard booking request does not take payment. Unless a different arrangement is expressly agreed, the service balance is due after service. Payments and receipts are handled through Square or another payment method we expressly arrange with you.</p><p>A separate checkout may offer a deposit. A deposit applies only when it is clearly presented and you expressly authorize that payment. A website visit or appointment request alone does not authorize a charge or recurring billing. Product orders, if offered through our shop, are subject to the price, availability, delivery and return terms shown before purchase.</p>`],
-      ['cancellations', 'Cancellations, rescheduling and deposits', `<p>Call or text <a href="tel:${business.telephone}">${business.phoneDisplay}</a> as soon as you need to cancel or reschedule. For an appointment without a deposit, any cancellation fee must have been separately disclosed and agreed; this page does not create a new cancellation charge.</p><p>When the 50% deposit checkout is offered and you accept its policy, the deposit includes applicable tax and is credited toward the final bill. Cancel or request rescheduling at least 24 hours before the appointment for a full deposit refund or a free transfer to a new available time. For requests less than 24 hours before the appointment, or a no-show, that accepted policy provides that the deposit is retained.</p><p>Under that deposit policy, weather cancellations, cancellations by Sneaky Clean, and declining a higher quote after our photo review qualify for a full deposit refund. The remaining balance is due after service. A deposit does not authorize automatic future charges. The policy shown and accepted at your specific checkout controls, subject to applicable law.</p>`],
-      ['memberships', 'Memberships', `<p>Membership prices, included services, vehicle counts and initial-clean requirements are displayed with the plan. The initial clean is a separate service for each vehicle. Scheduling an initial clean does not by itself enroll you in recurring billing.</p><p>Recurring billing is arranged separately through Square after the initial clean and requires your authorization. Review the billing frequency, included visits and any cancellation or renewal terms presented with enrollment. Contact us about changes or cancellation; terms you accepted when enrolling apply. Additional services require your approval.</p>`],
+      ['vehicle-and-location', 'Your vehicle and service location', `<p>Please provide a safe, lawful place to work and obtain any necessary property permission. Tell us about fragile finishes, loose components, aftermarket equipment, previous repairs, leaks, electrical concerns, hazardous materials and other conditions that could affect the work. Remove personal belongings, valuables and excessive trash before your appointment.</p><p>We may document vehicle condition and completed work with photos and service notes. Detailing results depend on material condition and prior damage; some stains, odors, scratches and wear may remain. We will discuss work that falls outside the agreed scope. Contact us promptly about a concern so we can review the vehicle, service record and appropriate next steps.</p>`],
+      ['service-fees', 'Vehicle condition &amp; additional service fees', `
+        <p>All Sneaky Clean service prices are based on vehicles in average condition. If your vehicle needs additional time, labor, equipment or specialized cleaning beyond the scheduled service, additional charges may apply.</p>
+        <p>We assess charges when we inspect your vehicle. <strong>We’ll explain each charge and get your approval before doing any additional work.</strong> We won’t charge twice for the same labor.</p>
+        <p>Additional fees may include the following services. This list is not exhaustive.</p>
+        ${feeTable}
+        <p>You’re responsible for removing personal belongings, valuables and excessive trash before your scheduled appointment.</p>
+        <p>If you decline additional services, we’ll perform the originally scheduled service within its standard scope, provided your vehicle is safe to service.</p>
+        <p>Results depend on the materials and contaminants involved. We can’t guarantee complete removal of pet hair, stains, odors, embedded debris or other imperfections.</p>
+        <p>Sneaky Clean may refuse service if a vehicle contains mold, bodily fluids, needles, pest infestations, hazardous materials or other conditions we consider unsafe for our technicians.</p>`],
+      ['payments', 'Payments and checkout', `<p>Requesting a quote is free. For new bookings accepted under our <a href="#cancellations">deposit policy</a>, we collect the displayed 50% deposit at booking. We calculate it on the service price before tax and credit it toward your service total. The remaining service balance and applicable tax are due after service.</p><p>Payments and receipts are handled through Square or another payment method we expressly arrange with you. A deposit does not authorize automatic future charges. Product orders are subject to the price, availability, delivery and return terms shown before purchase.</p>`],
+      ['cancellations', 'Deposits, cancellations and rescheduling', `
+        <p>These rules apply to new bookings accepted under this policy. <strong>Previously confirmed bookings retain the terms accepted when booked.</strong> See <a href="#memberships">monthly memberships</a> for included maintenance visits.</p>
+        <ul>
+          <li><strong>Deposits are nonrefundable for customer cancellations.</strong> The 50% deposit is based on the service price before tax.</li>
+          <li><strong>One transfer.</strong> To transfer your deposit to a new available appointment one time, <a href="tel:${business.telephone}">call ${business.phoneDisplay}</a> or <a href="sms:${business.telephone}">text us</a> at least 24 hours before the scheduled start. Promotional service deadlines still apply.</li>
+          <li><strong>Forfeiture.</strong> A second customer-requested date change, a customer change with less than 24 hours’ notice or a no-show forfeits the deposit. You’ll need a new deposit to rebook.</li>
+          <li><strong>Sneaky Clean or unsafe weather.</strong> Changes caused by us or unsafe weather do not use your one-time transfer. If we can’t provide service, we’ll refund your deposit.</li>
+          <li><strong>Photo review.</strong> If you decline a higher quote after our photo review, you qualify for a full deposit refund.</li>
+        </ul>`],
+      ['memberships', 'Monthly memberships', `
+        <p>Membership prices, included services, vehicle counts and initial-clean requirements are displayed with the plan. The initial clean is a separate service for each vehicle. Booking it does not enroll you in recurring billing.</p>
+        <p>We arrange monthly subscription payments separately through Square after the initial clean, with your authorization. Your included maintenance visit requires no additional deposit. You can cancel monthly membership renewals before the next renewal.</p>
+        <p><strong>A $35 fee applies if you cancel an included visit with less than 24 hours’ notice or miss it.</strong> You do not forfeit the full monthly cleaning payment. You may reschedule the paid maintenance visit within the service window. Additional services require your approval.</p>`],
       ['text-messages', 'Sneaky Clean text messages', `<p>With the required consent, Sneaky Clean may send texts about your requested quote, appointment, reminders, service coordination, payment or customer support. Message frequency varies with your requests and appointments. <strong>Message and data rates may apply.</strong> Delivery depends on your carrier and is not guaranteed; carriers are not liable for delayed or undelivered messages.</p><p><strong>Reply STOP to opt out of texts. Reply HELP for help</strong>, or email <a href="mailto:sneakycleantn@gmail.com">sneakycleantn@gmail.com</a> or call <a href="tel:${business.telephone}">${business.phoneDisplay}</a>. After an opt-out, a confirmation may be sent; further texts require renewed consent where required. Opting out does not cancel an appointment or payment obligation. Contact us by phone or email to coordinate service instead.</p><p>A booking request, acceptance of these terms, or consent to appointment messages does not enroll you in promotional texts. Marketing texts require separate consent, which is not a condition of purchase. See our <a href="/privacy/#text-messages">Privacy Policy</a> for how we handle mobile information and messaging consent.</p>`],
       ['website-and-providers', 'Website content and outside services', `<p>Website descriptions and photos help explain our services. Do not reproduce our original branding, photos or text without permission except as permitted by law. We may correct website errors; a correction does not authorize a price change to work you already approved.</p><p>Square, Google, social networks and other linked providers operate their own services under their own terms and privacy notices. Our website and booking tools may occasionally be unavailable. Call or text us if an online request fails. Do not submit card numbers, passwords or unrelated sensitive information in booking notes or messages.</p>`],
       ['your-rights', 'Your rights and updates', `<p>These terms do not exclude rights or remedies that cannot lawfully be excluded, or excuse responsibility that applicable law does not allow us to limit. Please contact us to resolve a service or billing concern.</p><p>We may update these terms by posting a revised effective date. Changes apply prospectively and do not replace the price, payment authorization or specific terms already agreed for an existing transaction without your agreement where required.</p>`],
@@ -24,7 +57,7 @@ const pages = [
     ],
   },
   {
-    slug: 'privacy', title: 'Privacy Policy',
+    slug: 'privacy', effectiveDate: 'October 29, 2026', title: 'Privacy Policy',
     description: 'How Sneaky Clean collects and uses booking details, vehicle photos, payment records, analytics data and text messaging consent.',
     intro: 'This policy describes how Sneaky Clean LLC handles information collected through our website, quote and booking tools, customer messages and detailing services.',
     sections: [
@@ -56,14 +89,14 @@ for (const page of pages) {
   <link rel="icon" href="/favicon.ico" sizes="any">
   <meta name="theme-color" content="#001210">
   <link rel="stylesheet" href="/assets/css/styles.css?v=20261016-search">
-  <link rel="stylesheet" href="/assets/css/legal.css?v=20261029">
+  <link rel="stylesheet" href="/assets/css/legal.css?v=${page.slug === 'terms' ? '20261229' : '20261029'}">
   <script type="application/ld+json">${JSON.stringify(graph, null, 2).replaceAll('<', '\\u003c')}</script>
 </head>
 <body class="legal-page">
   <a class="skip-link" href="#policy">Skip to policy</a>
   <header class="site-header"><a class="brand" href="/" aria-label="Sneaky Clean home"><img src="/assets/images/sneaky-clean-mascot.png" alt="" width="879" height="879"><span>Sneaky Clean</span></a><nav class="nav" aria-label="Primary navigation"><a href="/#packages">Services &amp; Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="tel:${business.telephone}">${business.phoneDisplay}</a></nav></header>
   <main id="policy" class="legal-wrap">
-    <div class="legal-intro"><p class="eyebrow">Sneaky Clean LLC · Customer information</p><h1>${page.title}</h1><p class="legal-date">Effective ${effectiveDate}</p><p class="lead">${page.intro}</p></div>
+    <div class="legal-intro"><p class="eyebrow">Sneaky Clean LLC · Customer information</p><h1>${page.title}</h1><p class="legal-date">Effective ${page.effectiveDate}</p><p class="lead">${page.intro}</p></div>
     <div class="legal-copy"><nav class="legal-contents" aria-label="On this page"><strong>On this page</strong><ol>${page.sections.map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('')}</ol></nav>
 ${page.sections.map(([id, title, body]) => `      <section id="${id}"${id === 'contact' ? ' class="legal-contact"' : ''}><h2>${title}</h2>${body}</section>`).join('\n')}
     </div>

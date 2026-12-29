@@ -9,6 +9,7 @@
   // Non-secret values live here. Real secret is set via:
   //   npx wrangler secret put SQUARE_ACCESS_TOKEN
   "vars": {
+    "REQUIRE_WEBSITE_DEPOSIT": "true",
     "SQUARE_LOCATION_ID": "LHZDJKB0H96NH",
     "SQUARE_TEAM_MEMBER_ID": "TMf-ND8UsRVBrYRS",
     "SQUARE_POPUP_INTEREST_GROUP_ID": "1E0FGYNTCMFHCD01RQ11A69XYB",

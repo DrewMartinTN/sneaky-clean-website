@@ -155,7 +155,7 @@ function bookingModal(page) {
 
       <div class="message" id="message"></div>
       <button class="submit" id="submit" disabled>Request Booking</button>
-      <p class="booking-modal__note">No payment today. We confirm by text, usually within the hour.</p>
+      <p class="booking-modal__note">Quotes are free. New paid bookings require a 50% deposit before tax. The remaining balance and tax are due after service.</p>
     </div>
   </div>
 

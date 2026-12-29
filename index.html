@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UVAznX703k5+zWZ7p22Hmo9vWOohEtkVQ5gQYmSGNiY=' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://web.squarecdn.com https://sandbox.web.squarecdn.com; connect-src 'self' https://sneaky-clean-field-sync.sneaky-clean-tn.workers.dev https://sneaky-clean-booking.drew-martin331.workers.dev https://formsubmit.co https://web.squarecdn.com https://sandbox.web.squarecdn.com https://pci-connect.squareup.com https://pci-connect.squareupsandbox.com https://o160250.ingest.sentry.io https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://www.googleadservices.com https://ad.doubleclick.net; frame-src 'self' https://web.squarecdn.com https://sandbox.web.squarecdn.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://web.squarecdn.com https://sandbox.web.squarecdn.com; font-src 'self' https://cash-f.squarecdn.com https://square-fonts-production-f.squarecdn.com https://d1g145x70srn7h.cloudfront.net; img-src 'self' data: https://web.squarecdn.com https://sandbox.web.squarecdn.com https://www.sneakycleantn.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com; base-uri 'none'; object-src 'none'; form-action 'self' https://formsubmit.co">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="msvalidate.01" content="5EC16A637512260862F45A4314164B81">
   <title>Car Detailing Murfreesboro TN | Mobile Service | Sneaky Clean</title>
@@ -282,7 +283,7 @@
           "name": "Can you get rid of stains, pet hair, or odors?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Light spot treatment comes with Interior Only. Heavy pet hair, upholstery extraction, and odor treatment are separate services. Text a photo so we can recommend an approach and confirm the cost. Results depend on the material and the source of the stain or odor."
+            "text": "Light spot treatment comes with Interior Only. Pet hair removal starts at $50, extraction is $50–$150, and smoke or odor treatment is $75–$150. We’ll inspect the vehicle and get your approval first. Results depend on the material and condition. See all additional service fees."
           }
         },
         {
@@ -298,7 +299,23 @@
           "name": "Do I pay when I book?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No payment is due when you request a time here. We confirm the appointment and any extras by text. Monthly membership billing is arranged separately after the initial clean."
+            "text": "Quotes are free. We collect 50% of the service price before tax when you book. We credit it toward your total. You pay the balance and applicable tax after service. Payment terms"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I cancel or move my appointment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Deposits are nonrefundable for customer cancellations. To transfer your deposit once, call (717) 870-9439 or text us at least 24 hours before your start time. Promotional deadlines still apply. A second date change, a late change or a no-show requires a new deposit. See exceptions and refund terms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I miss my monthly visit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Included maintenance visits require no additional deposit. A cancellation with less than 24 hours’ notice or a no-show incurs a $35 fee. You keep the paid visit and can reschedule within the service window. You can cancel renewals before the next renewal. Membership terms"
           }
         }
       ]
@@ -307,10 +324,10 @@
 }</script>
   <link rel="preload" href="/assets/detail/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/detail/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/detail/design.css?v=20261216">
+  <link rel="stylesheet" href="/assets/detail/design.css?v=20261229">
   <script src="/assets/js/main.js?v=20261216" defer></script>
-  <script src="/assets/detail/prices.js?v=20261216" defer></script>
-  <script src="/assets/detail/site.js?v=20261216" defer></script>
+  <script src="/assets/detail/prices.js?v=20261229" defer></script>
+  <script src="/assets/detail/site.js?v=20261229" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -364,7 +381,7 @@
       <div class="actions"><a class="btn primary" href="#packages">Compare &amp; book <svg><use href="#arrow"/></svg></a>
         <a class="btn outline" href="sms:+17178709439?&amp;body=Hi%20Sneaky%20Clean!%20Could%20you%20quote%20my%20vehicle%3F%20I%27ll%20send%20photos."><svg><use href="#chat"/></svg>Text a photo</a>
       </div>
-      <div class="assure"><svg><use href="#check"/></svg>No payment today <span></span><svg><use href="#check"/></svg>Confirmed by text</div>
+      <div class="assure"><svg><use href="#check"/></svg>50% deposit to book <span></span><svg><use href="#check"/></svg>Confirmed by text</div>
     </div>
     <figure class="showcase" aria-label="Recent detailing jobs">
       <div class="compare" id="hero-pair">
@@ -406,7 +423,7 @@
           <button class="btn choose" data-book="reset">Book full reset <svg><use href="#arrow"/></svg></button>
         </article>
       </div>
-      <div class="pricing-note"><p>Starting prices before tax. Three rows or a full-size pickup? Choose Large SUV / Truck.<br>Heavy pet hair, extraction, and odor treatment cost extra. We’ll confirm before adding anything.</p>
+      <div class="pricing-note"><p>Prices are before tax for vehicles in average condition. Three rows or a full-size pickup? Choose Large SUV / Truck.<br>We’ll ask before doing extra work. <a href="/terms/#service-fees">See vehicle condition fees</a> and our <a href="/terms/#cancellations">deposit policy</a>.</p>
         <a class="text-link" href="sms:+17178709439?&amp;body=Hi%20Sneaky%20Clean!%20Could%20you%20help%20me%20choose%20a%20detail%3F"><svg><use href="#chat"/></svg>Help me choose</a>
       </div>
     </div>
@@ -435,16 +452,18 @@
       <button data-book="ceramic-consult"><img loading="lazy" src="/assets/detail/photos/ceramic.webp" alt="Glossy blue Tesla"><span>Ceramic coating<small>Request a quote</small></span><svg><use href="#arrow"/></svg></button>
       <button data-book="rescue-quote"><img loading="lazy" src="/assets/detail/photos/motorcycle.webp" alt="Black motorcycle after detailing"><span>Motorcycle detailing<small>Request a quote</small></span><svg><use href="#arrow"/></svg></button>
     </div>
-    <div id="membership" class="plan-bar"><svg><use href="#shine"/></svg><div><h3>Keep it clean every month.</h3><p>Plans from $99/month after a separate $199 initial clean per vehicle.</p></div><button class="btn outline" data-book="membership">Compare plans <svg><use href="#arrow"/></svg></button></div>
+    <div id="membership" class="plan-bar"><svg><use href="#shine"/></svg><div><h3>Keep it clean every month.</h3><p>Plans from $99/month after a separate $199 initial clean per vehicle. No additional deposit for included maintenance. <a href="/terms/#memberships">Monthly visit terms</a></p></div><button class="btn outline" data-book="membership">Compare plans <svg><use href="#arrow"/></svg></button></div>
   </section>
   <section class="wrap questions space" id="faq">
     <div><span class="kicker">Common questions</span><h2>Before we arrive<span>.</span></h2><a class="text-link" href="tel:+17178709439"><svg><use href="#phone"/></svg>Talk to us</a></div>
     <div>
       <details id="service-area" open><summary>Do you come to my neighborhood?</summary><p>We’re based in Murfreesboro and regularly visit Smyrna, La Vergne, and Nashville. We also serve Franklin, Brentwood, and nearby communities by appointment. <a href="sms:+17178709439?&amp;body=Hi!%20Could%20you%20check%20my%20service%20area%3F">Text your ZIP code</a> to check your address.</p></details>
       <details><summary>Can you detail my car at work or at an apartment?</summary><p>Yes, with permission from the property and enough room to work safely. If you’re unsure about your parking spot, send us a photo before booking.</p></details>
-      <details><summary>Can you get rid of stains, pet hair, or odors?</summary><p>Light spot treatment comes with Interior Only. Heavy pet hair, upholstery extraction, and odor treatment are separate services. Text a photo so we can recommend an approach and confirm the cost. Results depend on the material and the source of the stain or odor.</p></details>
+      <details><summary>Can you get rid of stains, pet hair, or odors?</summary><p>Light spot treatment comes with Interior Only. Pet hair removal starts at $50, extraction is $50–$150, and smoke or odor treatment is $75–$150. We’ll inspect the vehicle and get your approval first. Results depend on the material and condition. <a href="/terms/#service-fees">See all additional service fees.</a></p></details>
       <details><summary>When can I book?</summary><p>Choose a Monday, Wednesday, or Friday online, starting tomorrow. We reserve Tuesdays and Thursdays for rush requests. <a href="sms:+17178709439?&amp;body=Hi!%20Do%20you%20have%20a%20rush%20opening%3F">Text us for a rush opening.</a></p></details>
-      <details><summary>Do I pay when I book?</summary><p>No payment is due when you request a time here. We confirm the appointment and any extras by text. Monthly membership billing is arranged separately after the initial clean.</p></details>
+      <details><summary>Do I pay when I book?</summary><p>Quotes are free. We collect 50% of the service price before tax when you book. We credit it toward your total. You pay the balance and applicable tax after service. <a href="/terms/#payments">Payment terms</a></p></details>
+      <details><summary>Can I cancel or move my appointment?</summary><p>Deposits are nonrefundable for customer cancellations. To transfer your deposit once, <a href="tel:+17178709439">call (717) 870-9439</a> or <a href="sms:+17178709439">text us</a> at least 24 hours before your start time. Promotional deadlines still apply. A second date change, a late change or a no-show requires a new deposit. <a href="/terms/#cancellations">See exceptions and refund terms.</a></p></details>
+      <details><summary>What if I miss my monthly visit?</summary><p>Included maintenance visits require no additional deposit. A cancellation with less than 24 hours’ notice or a no-show incurs a $35 fee. You keep the paid visit and can reschedule within the service window. You can cancel renewals before the next renewal. <a href="/terms/#memberships">Membership terms</a></p></details>
     </div>
   </section>
   <section class="closing"><div class="wrap"><h2>Ready for a clean car?</h2><div class="actions"><a class="btn primary" href="#packages">Choose a detail <svg><use href="#arrow"/></svg></a><a class="btn outline" href="sms:+17178709439?&amp;body=Hi%20Sneaky%20Clean!%20Could%20you%20quote%20my%20vehicle%3F"><svg><use href="#chat"/></svg>Text a photo</a></div></div></section>
